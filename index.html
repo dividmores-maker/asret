@@ -1135,6 +1135,237 @@ tr:hover td {
 .modal-overlay.open .modal {
   animation: modalIn3D 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
 }
+
+/* ===================== MOBILE RESPONSIVE ===================== */
+/* Bottom Navigation Bar */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  z-index: 500;
+  padding: 0;
+  height: 60px;
+}
+.mobile-nav-inner {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
+.mobile-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  font-size: 10px;
+  color: var(--text2);
+  padding: 6px 2px;
+  border-top: 2px solid transparent;
+  transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-nav-item:active { background: var(--bg3); }
+.mobile-nav-item.active { color: var(--accent); border-top-color: var(--accent); }
+.mobile-nav-item .mn-icon { font-size: 20px; line-height: 1; }
+.mobile-nav-item .mn-label { font-size: 10px; font-family: 'Tajawal', sans-serif; }
+
+/* Mobile menu overlay */
+.mobile-menu-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 600;
+  backdrop-filter: blur(4px);
+}
+.mobile-menu-overlay.open { display: block; }
+
+/* Mobile sidebar drawer */
+.mobile-sidebar-drawer {
+  position: fixed;
+  top: 0; right: -280px; bottom: 0;
+  width: 280px;
+  background: var(--bg2);
+  border-left: 1px solid var(--border);
+  z-index: 700;
+  transition: right 0.3s cubic-bezier(0.34,1.1,0.64,1);
+  display: flex; flex-direction: column;
+  overflow-y: auto;
+}
+.mobile-sidebar-drawer.open { right: 0; }
+
+/* Mobile header bar */
+.mobile-header {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 54px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  z-index: 400;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+}
+.mobile-header-title {
+  font-size: 15px; font-weight: 700; color: var(--text);
+}
+.mobile-header-btn {
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 10px; cursor: pointer; font-size: 18px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Safe area for phones with notch */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .mobile-nav {
+    padding-bottom: env(safe-area-inset-bottom);
+    height: calc(60px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 768px) {
+  /* Hide desktop sidebar */
+  .sidebar { display: none !important; }
+
+  /* Show mobile header */
+  .mobile-header { display: flex; }
+
+  /* Show bottom nav */
+  .mobile-nav { display: flex; }
+
+  /* Adjust main content */
+  .main {
+    margin-right: 0 !important;
+    padding: 14px 14px 80px 14px;
+    margin-top: 54px;
+  }
+
+  /* Notification bell reposition */
+  .notif-bell-btn {
+    top: 8px !important;
+    left: 60px !important;
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 10px !important;
+  }
+
+  /* Notification panel */
+  .notif-panel {
+    top: 58px !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+  }
+
+  /* Modal full screen on mobile */
+  .modal {
+    width: 96vw !important;
+    max-width: 96vw !important;
+    padding: 20px 16px !important;
+    border-radius: 16px !important;
+    max-height: 88vh !important;
+  }
+
+  /* Page header stack */
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .page-header h1 { font-size: 18px; }
+  .page-header > div { width: 100%; }
+  .page-header > div button { flex: 1; }
+
+  /* Stats grid */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .stat-card { padding: 14px; }
+  .stat-card .s-value { font-size: 22px; }
+
+  /* Tables scroll horizontally */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { min-width: 500px; }
+
+  /* Song cards */
+  .song-card { padding: 12px 14px; gap: 10px; }
+  .song-actions { gap: 6px; }
+
+  /* Choir cards on landing */
+  .choir-cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .choir-card { min-width: 90%; max-width: 360px; }
+
+  /* Analytics grid */
+  .analytics-grid { grid-template-columns: 1fr; }
+  .chart-wide { grid-column: 1; }
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+
+  /* Attendance day cards */
+  .att-days-grid { grid-template-columns: 1fr; }
+
+  /* Schedule cards */
+  .sch-card { gap: 12px; padding: 12px 14px; }
+
+  /* Export cards */
+  .export-grid { grid-template-columns: 1fr; }
+
+  /* Login box */
+  .login-box {
+    padding: 30px 22px 24px !important;
+    width: 94vw !important;
+  }
+
+  /* Landing heading */
+  .landing-heading { font-size: 32px !important; }
+  .landing-sub { margin-bottom: 32px !important; }
+
+  /* Save toast */
+  #save-toast { width: 90vw; text-align: center; }
+
+  /* Tabs overflow scroll */
+  .tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; flex-wrap: nowrap; padding-bottom: 4px; }
+  .tab { flex-shrink: 0; }
+
+  /* Buttons in rows */
+  .btn-sm { padding: 6px 10px; }
+
+  /* Calendar */
+  .cal-day-num { font-size: 11px; }
+  .cal-dot { width: 4px; height: 4px; }
+
+  /* Attendance radio group stack */
+  .att-radio-group { flex-direction: column; gap: 6px; }
+
+  /* Player */
+  .player-now-playing { padding: 16px; gap: 12px; }
+  .player-album-art { width: 60px; height: 60px; font-size: 26px; }
+  .player-controls { padding: 12px 16px; }
+  .player-btns { gap: 10px; }
+  .pbtn.play-main { width: 44px; height: 44px; }
+
+  /* Day detail modal summary */
+  .day-detail-summary { flex-direction: row; gap: 8px; }
+  .day-detail-stat-val { font-size: 22px; }
+}
+
+@media (max-width: 380px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .kpi-row { grid-template-columns: 1fr; }
+  .main { padding: 10px 10px 76px 10px; }
+}
+/* ===================== END MOBILE RESPONSIVE ===================== */
 </style>
 </head>
 <style>
@@ -1472,7 +1703,7 @@ tr:hover td {
   </style>
 
   <div class="landing-content">
-    <div class="landing-badge"><div class="dot"></div>⛪ كنيسة الروح القدس</div>
+    <div class="landing-badge"><div class="dot"></div>⛪ كنيسة مارجرجس بالكابلات</div>
     <div class="landing-heading">اختر <span class="glow-text">الكورال</span></div>
     <div class="landing-sub">اختار الكورال اللي عاوز تدخل على نظام إدارته</div>
     <div class="choir-cards">
@@ -1635,6 +1866,76 @@ tr:hover td {
 </div>
 
 <body>
+
+<!-- ===================== MOBILE HEADER ===================== -->
+<div class="mobile-header" id="mobile-header" style="display:none;">
+  <div class="mobile-header-btn" onclick="openMobileMenu()">☰</div>
+  <div class="mobile-header-title" id="mobile-header-title">كورال كنيسه مارجرجس</div>
+  <div class="mobile-header-btn" id="mobile-notif-btn" onclick="toggleNotifPanel()" style="position:relative;">
+    🔔
+    <div class="notif-badge hidden" id="mobile-notif-badge" style="top:-4px;left:-4px;width:16px;height:16px;font-size:9px;"></div>
+  </div>
+</div>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu-overlay" id="mobile-overlay" onclick="closeMobileMenu()"></div>
+
+<!-- Mobile Sidebar Drawer -->
+<div class="mobile-sidebar-drawer" id="mobile-drawer">
+  <div class="sidebar-logo" style="padding:20px 16px 16px;">
+    <div class="logo-icon" id="mobile-sidebar-icon" style="width:40px;height:40px;font-size:20px;margin-bottom:8px;">🎵</div>
+    <h2 id="mobile-sidebar-choir-name" style="font-size:15px;">كورال الكنيسة</h2>
+    <p style="font-size:11px;color:var(--text2);margin-top:2px;">نظام الإدارة المتكامل</p>
+  </div>
+  <nav class="nav-section" style="padding:8px 0;">
+    <div class="nav-label">القائمة الرئيسية</div>
+    <div class="nav-item admin-only" data-page="dashboard" onclick="mobileNav('dashboard',this)"><span class="nav-icon">📊</span> لوحة التحكم</div>
+    <div class="nav-item admin-only" data-page="members" onclick="mobileNav('members',this)"><span class="nav-icon">👥</span> الأعضاء</div>
+    <div class="nav-item admin-only" data-page="attendance" onclick="mobileNav('attendance',this)"><span class="nav-icon">✅</span> الحضور والغياب</div>
+    <div class="nav-label admin-only" style="margin-top:8px;">المحتوى</div>
+    <div class="nav-item" data-page="songs" onclick="mobileNav('songs',this)"><span class="nav-icon">🎶</span> سجل الترانيم</div>
+    <div class="nav-item" data-page="schedule" onclick="mobileNav('schedule',this)"><span class="nav-icon">📅</span> جدول البروفات</div>
+    <div class="nav-item" data-page="concerts" onclick="mobileNav('concerts',this)"><span class="nav-icon">🎤</span> مواعيد الحفلات</div>
+    <div class="nav-label" style="margin-top:8px;">تحليلات</div>
+    <div class="nav-item" data-page="analytics" onclick="mobileNav('analytics',this)"><span class="nav-icon">📈</span> الإحصائيات</div>
+    <div class="nav-label" style="margin-top:8px;">أدوات</div>
+    <div class="nav-item" data-page="calendar" onclick="mobileNav('calendar',this)"><span class="nav-icon">🗓️</span> التقويم</div>
+    <div class="nav-item" data-page="player" onclick="mobileNav('player',this)"><span class="nav-icon">🎧</span> مشغّل الترانيم</div>
+    <div class="nav-item admin-only" data-page="exports" onclick="mobileNav('exports',this)"><span class="nav-icon">📤</span> تصدير البيانات</div>
+    <div class="nav-label" style="margin-top:8px;">أخرى</div>
+    <div class="nav-item" onclick="backToLanding();closeMobileMenu();"><span class="nav-icon">🏠</span> تغيير الكورال</div>
+  </nav>
+  <div class="sidebar-user" onclick="doLogout()" style="margin-top:auto;">
+    <div class="su-avatar" id="mobile-su-avatar" style="background:rgba(124,111,247,0.2);">👑</div>
+    <div class="su-info">
+      <div class="su-name" id="mobile-su-name">مدير</div>
+      <div class="su-role" id="mobile-su-role">صلاحيات كاملة</div>
+    </div>
+    <span class="su-logout">🚪</span>
+  </div>
+</div>
+
+<!-- ===================== MOBILE BOTTOM NAV ===================== -->
+<div class="mobile-nav" id="mobile-nav" style="display:none;">
+  <div class="mobile-nav-inner">
+    <div class="mobile-nav-item active admin-only" id="mn-dashboard" onclick="mobileNavBottom('dashboard',this)">
+      <span class="mn-icon">📊</span><span class="mn-label">الرئيسية</span>
+    </div>
+    <div class="mobile-nav-item admin-only" id="mn-members" onclick="mobileNavBottom('members',this)">
+      <span class="mn-icon">👥</span><span class="mn-label">الأعضاء</span>
+    </div>
+    <div class="mobile-nav-item admin-only" id="mn-attendance" onclick="mobileNavBottom('attendance',this)">
+      <span class="mn-icon">✅</span><span class="mn-label">الحضور</span>
+    </div>
+    <div class="mobile-nav-item" id="mn-songs" onclick="mobileNavBottom('songs',this)">
+      <span class="mn-icon">🎶</span><span class="mn-label">الترانيم</span>
+    </div>
+    <div class="mobile-nav-item" id="mn-more" onclick="openMobileMenu()">
+      <span class="mn-icon">⋯</span><span class="mn-label">المزيد</span>
+    </div>
+  </div>
+</div>
+<!-- ===================== END MOBILE ===================== -->
 
 <!-- Sidebar -->
 <aside class="sidebar" id="app-sidebar" style="display:none;">
@@ -2351,6 +2652,8 @@ function updateNotifBadge() {
   } else {
     badge.classList.add('hidden');
   }
+  // sync mobile badge
+  if (typeof syncMobileNotifBadge === 'function') syncMobileNotifBadge();
 }
 
 function toggleNotifPanel() {
@@ -2452,6 +2755,8 @@ function doLogout() {
   document.getElementById('login-screen').style.display = 'flex';
   document.getElementById('login-pass-input').value = '';
   switchLoginRole('admin');
+  // إخفاء الموبايل
+  if (typeof hideMobileApp === 'function') hideMobileApp();
 }
 
 function applyRoleUI() {
@@ -2469,6 +2774,8 @@ function applyRoleUI() {
   } else {
     document.body.classList.add('viewer-mode');
   }
+  // تحديث الموبايل
+  if (typeof applyMobileRoleUI === 'function') applyMobileRoleUI();
 }
 
 function isViewer() { return currentRole === 'viewer'; }
@@ -2548,6 +2855,8 @@ async function enterChoir(name, icon) {
     initAppParticles();
     setTimeout(init3DStatCards, 100);
   }
+  // إظهار الموبايل UI
+  showMobileApp(name, icon);
 }
 
 async function backToLanding() {
@@ -2567,6 +2876,8 @@ async function backToLanding() {
   document.getElementById('app-sidebar').style.display = 'none';
   document.getElementById('app-main').style.display = 'none';
   currentChoir = null;
+  // إخفاء الموبايل
+  if (typeof hideMobileApp === 'function') hideMobileApp();
 }
 
 const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -4180,6 +4491,124 @@ function exportBackupJSON() {
   dlBlob(blob, `backup_${currentChoir}_${new Date().toISOString().split('T')[0]}.json`);
 }
 // ===================== END EXPORTS =====================
+
+// ===================== MOBILE NAVIGATION =====================
+function isMobile() { return window.innerWidth <= 768; }
+
+function openMobileMenu() {
+  document.getElementById('mobile-overlay').classList.add('open');
+  document.getElementById('mobile-drawer').classList.add('open');
+}
+
+function closeMobileMenu() {
+  document.getElementById('mobile-overlay').classList.remove('open');
+  document.getElementById('mobile-drawer').classList.remove('open');
+}
+
+function mobileNav(pageId, el) {
+  // Update desktop nav items too
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('#mobile-drawer .nav-item').forEach(n => n.classList.remove('active'));
+  if (el) el.classList.add('active');
+  // Switch page
+  showPage(pageId, el || document.querySelector(`[data-page="${pageId}"]`) || document.createElement('div'));
+  // Update bottom nav
+  updateBottomNav(pageId);
+  // Update mobile header title
+  updateMobileTitle(pageId);
+  closeMobileMenu();
+}
+
+function mobileNavBottom(pageId, el) {
+  document.querySelectorAll('.mobile-nav-item').forEach(n => n.classList.remove('active'));
+  if (el) el.classList.add('active');
+  // Switch page using existing showPage
+  const desktopNav = document.querySelector(`#app-sidebar .nav-item[data-page="${pageId}"]`);
+  showPage(pageId, desktopNav || document.createElement('div'));
+  updateMobileTitle(pageId);
+  // sync drawer nav
+  document.querySelectorAll('#mobile-drawer .nav-item').forEach(n => {
+    n.classList.toggle('active', n.getAttribute('data-page') === pageId);
+  });
+}
+
+function updateBottomNav(pageId) {
+  document.querySelectorAll('.mobile-nav-item[id^="mn-"]').forEach(n => n.classList.remove('active'));
+  const target = document.getElementById('mn-' + pageId);
+  if (target) target.classList.add('active');
+}
+
+const PAGE_TITLES = {
+  dashboard: 'لوحة التحكم', members: 'الأعضاء', attendance: 'الحضور والغياب',
+  songs: 'سجل الترانيم', schedule: 'جدول البروفات', concerts: 'مواعيد الحفلات',
+  analytics: 'الإحصائيات', calendar: 'التقويم', player: 'مشغّل الترانيم', exports: 'تصدير البيانات'
+};
+function updateMobileTitle(pageId) {
+  const el = document.getElementById('mobile-header-title');
+  if (el) el.textContent = PAGE_TITLES[pageId] || 'كورال الكنيسة';
+}
+
+// Sync mobile UI when entering choir
+const _origEnterChoir = window.enterChoir || null;
+function showMobileApp(name, icon) {
+  if (window.innerWidth <= 768) {
+    document.getElementById('mobile-header').style.display = 'flex';
+    document.getElementById('mobile-nav').style.display = 'flex';
+    // Update mobile sidebar branding
+    document.getElementById('mobile-sidebar-choir-name').textContent = 'كورال ' + name;
+    document.getElementById('mobile-header-title').textContent = 'لوحة التحكم';
+    if (icon === 'HARP_IMG') {
+      // use emoji fallback on mobile header
+    } else {
+      document.getElementById('mobile-sidebar-icon').textContent = icon;
+    }
+  }
+}
+
+// دوال مساعدة للموبايل — بدون إعادة تعريف الدوال الأصلية
+function applyMobileRoleUI() {
+  const isAdmin = currentRole === 'admin';
+  const mAvatar = document.getElementById('mobile-su-avatar');
+  const mName   = document.getElementById('mobile-su-name');
+  const mRole   = document.getElementById('mobile-su-role');
+  if (mAvatar) { mAvatar.textContent = isAdmin ? '👑' : '👁️'; mAvatar.style.background = isAdmin ? 'rgba(124,111,247,0.2)' : 'rgba(61,214,140,0.15)'; }
+  if (mName)   mName.textContent  = isAdmin ? 'مدير' : 'متفرج';
+  if (mRole)   mRole.textContent  = isAdmin ? 'صلاحيات كاملة' : 'عرض فقط';
+  if (!isAdmin) {
+    document.querySelectorAll('.mobile-nav-item.admin-only').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.mobile-nav-item').forEach(n => n.classList.remove('active'));
+    const songsNav = document.getElementById('mn-songs');
+    if (songsNav) songsNav.classList.add('active');
+  }
+}
+
+function syncMobileNotifBadge() {
+  const src = document.getElementById('notif-badge');
+  const mob = document.getElementById('mobile-notif-badge');
+  if (src && mob) {
+    mob.textContent = src.textContent;
+    mob.className = src.className;
+  }
+}
+
+function hideMobileApp() {
+  document.getElementById('mobile-header').style.display = 'none';
+  document.getElementById('mobile-nav').style.display = 'none';
+  closeMobileMenu();
+}
+
+// Handle resize
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 768) {
+    closeMobileMenu();
+    document.getElementById('mobile-header').style.display = 'none';
+    document.getElementById('mobile-nav').style.display = 'none';
+  } else if (currentChoir) {
+    document.getElementById('mobile-header').style.display = 'flex';
+    document.getElementById('mobile-nav').style.display = 'flex';
+  }
+});
+// ===================== END MOBILE NAVIGATION =====================
 </script>
 </body>
 </html>
